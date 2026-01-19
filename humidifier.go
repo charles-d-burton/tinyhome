@@ -1,0 +1,17 @@
+package tinyhome
+
+//go:generate go run github.com/json-iterator/tinygo/gen
+type HumidifierConfig struct {
+	EntityConfig
+	CommandTopic                string `json:"cmd_t,omitempty"`
+	TargetHumidityCommandTopic  string `json:"tar_hum_cmd_t,omitempty"`
+	TargetHumidityStateTopic    string `json:"tar_hum_stat_t,omitempty"`
+	ModeCommandTopic            string `json:"mode_cmd_t,omitempty"`
+	ModeStateTopic              string `json:"mode_stat_t,omitempty"`
+	MinHumidity                 int    `json:"min_hum,omitempty"`
+	MaxHumidity                 int    `json:"max_hum,omitempty"`
+	PayloadOff                  string `json:"pl_off,omitempty"`
+	PayloadOn                   string `json:"pl_on,omitempty"`
+	StateOff                    string `json:"stat_off,omitempty"`
+	StateOn                     string `json:"stat_on,omitempty"`
+}
