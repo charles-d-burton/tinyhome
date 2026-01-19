@@ -22,9 +22,10 @@ func TestMarshalConfig(t *testing.T) {
 	sensor := SensorConfig{
 		EntityConfig: EntityConfig{
 			Name:       "Test Sensor",
-			UniqueID:   "test_sensor_123",
-			StateTopic: "home/sensor/state",
-			Device:     device,
+			UniqueID:          "test_sensor_123",
+			StateTopic:        "home/sensor/state",
+			Device:            device,
+			UnitOfMeasurement: Unit(UnitCelsius),
 		},
 		StateClass: "measurement",
 	}

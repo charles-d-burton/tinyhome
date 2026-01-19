@@ -13,7 +13,7 @@ type EntityConfig struct {
 	ObjectID            string `json:"obj_id,omitempty"`
 	StateTopic          string `json:"stat_t,omitempty"`
 	UniqueID            string `json:"uniq_id,omitempty"`
-	UnitOfMeasurement   string `json:"unit_of_meas,omitempty"`
+	UnitOfMeasurement   Unit   `json:"unit_of_meas,omitempty"`
 	ValueTemplate       string `json:"val_tpl,omitempty"`
 	PayloadAvailable    string `json:"pl_avail,omitempty"`
 	PayloadNotAvailable string `json:"pl_not_avail,omitempty"`

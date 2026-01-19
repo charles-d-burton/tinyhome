@@ -12,8 +12,8 @@ type WaterHeaterConfig struct {
 	CurrentTemperatureTopic string   `json:"curr_temp_t,omitempty"`
 	CurrentTemperatureTemplate string `json:"curr_temp_tpl,omitempty"`
 	MinTemp                 float64  `json:"min_temp,omitempty"`
-	MaxTemp                 float64  `json:"max_temp,omitempty"`
-	Precision               float64  `json:"precision,omitempty"`
-	TemperatureUnit         string   `json:"unit_of_meas,omitempty"` // Reusing unit_of_meas as per common patterns or temp_unit
-	Modes                   []string `json:"modes,omitempty"`
+	MaxTemp                 float64         `json:"max_temp,omitempty"`
+	Precision               float64         `json:"precision,omitempty"`
+	TemperatureUnit         TemperatureUnit `json:"unit_of_meas,omitempty"` // Reusing unit_of_meas as per common patterns or temp_unit
+	Modes                   []string        `json:"modes,omitempty"`
 }

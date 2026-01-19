@@ -18,9 +18,9 @@ type ClimateConfig struct {
 	PresetModeStateTopic    string  `json:"pres_mode_stat_t,omitempty"`
 	Retain                  bool    `json:"ret,omitempty"`
 	TemperatureCommandTopic string  `json:"temp_cmd_t,omitempty"`
-	TemperatureStateTopic   string  `json:"temp_stat_t,omitempty"`
-	TemperatureUnit         string  `json:"temp_unit,omitempty"`
-	FanModeCommandTopic     string  `json:"fan_mode_cmd_t,omitempty"`
+	TemperatureStateTopic   string          `json:"temp_stat_t,omitempty"`
+	TemperatureUnit         TemperatureUnit `json:"temp_unit,omitempty"`
+	FanModeCommandTopic     string          `json:"fan_mode_cmd_t,omitempty"`
 	FanModeStateTopic       string  `json:"fan_mode_stat_t,omitempty"`
 	SwingModeCommandTopic   string  `json:"swing_mode_cmd_t,omitempty"`
 	SwingModeStateTopic     string  `json:"swing_mode_stat_t,omitempty"`

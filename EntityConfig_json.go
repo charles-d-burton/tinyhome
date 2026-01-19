@@ -60,7 +60,7 @@ func EntityConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, ou
     iter.ReadString(&(*out).UniqueID)
     return true
   case field == `unit_of_meas`:
-    iter.ReadString(&(*out).UnitOfMeasurement)
+    Unit_json_unmarshal(iter, &(*out).UnitOfMeasurement)
     return true
   case field == `val_tpl`:
     iter.ReadString(&(*out).ValueTemplate)
@@ -114,7 +114,7 @@ func EntityConfig_json_marshal_field(stream *jsoniter.Stream, val EntityConfig) 
     stream.WriteString(val.UniqueID)
     stream.WriteMore()
     stream.WriteObjectField(`unit_of_meas`)
-    stream.WriteString(val.UnitOfMeasurement)
+    Unit_json_marshal(stream, val.UnitOfMeasurement)
     stream.WriteMore()
     stream.WriteObjectField(`val_tpl`)
     stream.WriteString(val.ValueTemplate)

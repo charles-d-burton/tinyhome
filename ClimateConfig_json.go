@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type ClimateConfig_json struct {
 }
-func (json ClimateConfig_json) Type() interface{} {
+func (json ClimateConfig_json) Type() any {
   var val ClimateConfig
   return val
 }
-func (json ClimateConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json ClimateConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   ClimateConfig_json_unmarshal(iter, out.(*ClimateConfig))
 }
-func (json ClimateConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json ClimateConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   ClimateConfig_json_marshal(stream, val.(ClimateConfig))
 }
 func ClimateConfig_json_unmarshal(iter *jsoniter.Iterator, out *ClimateConfig) {
@@ -76,7 +76,7 @@ func ClimateConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, o
     iter.ReadString(&(*out).TemperatureStateTopic)
     return true
   case field == `temp_unit`:
-    iter.ReadString(&(*out).TemperatureUnit)
+    TemperatureUnit_json_unmarshal(iter, &(*out).TemperatureUnit)
     return true
   case field == `fan_mode_cmd_t`:
     iter.ReadString(&(*out).FanModeCommandTopic)
@@ -155,7 +155,7 @@ func ClimateConfig_json_marshal_field(stream *jsoniter.Stream, val ClimateConfig
     stream.WriteString(val.TemperatureStateTopic)
     stream.WriteMore()
     stream.WriteObjectField(`temp_unit`)
-    stream.WriteString(val.TemperatureUnit)
+    TemperatureUnit_json_marshal(stream, val.TemperatureUnit)
     stream.WriteMore()
     stream.WriteObjectField(`fan_mode_cmd_t`)
     stream.WriteString(val.FanModeCommandTopic)

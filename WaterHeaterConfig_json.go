@@ -61,7 +61,7 @@ func WaterHeaterConfig_json_unmarshal_field(iter *jsoniter.Iterator, field strin
     iter.ReadFloat64(&(*out).Precision)
     return true
   case field == `unit_of_meas`:
-    iter.ReadString(&(*out).TemperatureUnit)
+    TemperatureUnit_json_unmarshal(iter, &(*out).TemperatureUnit)
     return true
   case field == `modes`:
     WaterHeaterConfig_array1_json_unmarshal(iter, &(*out).Modes)
@@ -128,7 +128,7 @@ func WaterHeaterConfig_json_marshal_field(stream *jsoniter.Stream, val WaterHeat
     stream.WriteFloat64(val.Precision)
     stream.WriteMore()
     stream.WriteObjectField(`unit_of_meas`)
-    stream.WriteString(val.TemperatureUnit)
+    TemperatureUnit_json_marshal(stream, val.TemperatureUnit)
     stream.WriteMore()
     stream.WriteObjectField(`modes`)
     WaterHeaterConfig_array2_json_marshal(stream, val.Modes)
