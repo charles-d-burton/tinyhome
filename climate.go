@@ -30,3 +30,22 @@ type ClimateConfig struct {
 	Precision                  float64         `json:"precision,omitempty"`
 	TempStep                   float64         `json:"temp_step,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c ClimateConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewClimateConfig creates a new ClimateConfig with basic fields.
+func NewClimateConfig(uniqueID, name, tempCmdTopic, tempStateTopic string, device Device) ClimateConfig {
+	return ClimateConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		TemperatureCommandTopic: tempCmdTopic,
+		TemperatureStateTopic:   tempStateTopic,
+	}
+}

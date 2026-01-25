@@ -11,3 +11,21 @@ type SensorConfig struct {
 	ExpireAfter               int    `json:"exp_aft,omitempty"`
 	ForceUpdate               bool   `json:"frc_upd,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c SensorConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewSensorConfig creates a new SensorConfig with basic fields.
+func NewSensorConfig(uniqueID, name, stateTopic string, device Device) SensorConfig {
+	return SensorConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+	}
+}

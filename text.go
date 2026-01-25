@@ -12,3 +12,22 @@ type TextConfig struct {
 	Mode         string `json:"mode,omitempty"`
 	Pattern      string `json:"pattern,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c TextConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewTextConfig creates a new TextConfig.
+func NewTextConfig(uniqueID, name, commandTopic, stateTopic string, device Device) TextConfig {
+	return TextConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

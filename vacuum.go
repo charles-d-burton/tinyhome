@@ -31,3 +31,21 @@ type VacuumConfig struct {
 	SetFanSpeedTopic      string   `json:"set_fanspd_t,omitempty"`
 	SupportedFeatures     []string `json:"sup_feat,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c VacuumConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewVacuumConfig creates a new VacuumConfig.
+func NewVacuumConfig(uniqueID, name, commandTopic string, device Device) VacuumConfig {
+	return VacuumConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

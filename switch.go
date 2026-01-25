@@ -13,3 +13,22 @@ type SwitchConfig struct {
 	Optimistic   bool   `json:"opt,omitempty"`
 	Retain       bool   `json:"ret,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c SwitchConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewSwitchConfig creates a new SwitchConfig with basic fields.
+func NewSwitchConfig(uniqueID, name, stateTopic, commandTopic string, device Device) SwitchConfig {
+	return SwitchConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

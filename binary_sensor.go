@@ -11,3 +11,21 @@ type BinarySensorConfig struct {
 	ForceUpdate bool   `json:"fa,omitempty"`
 	ExpireAfter int    `json:"exp_aft,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c BinarySensorConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewBinarySensorConfig creates a new BinarySensorConfig with basic fields.
+func NewBinarySensorConfig(uniqueID, name, stateTopic string, device Device) BinarySensorConfig {
+	return BinarySensorConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+	}
+}

@@ -17,3 +17,23 @@ type HumidifierConfig struct {
 	StateOff                    string `json:"stat_off,omitempty"`
 	StateOn                     string `json:"stat_on,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c HumidifierConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewHumidifierConfig creates a new HumidifierConfig.
+func NewHumidifierConfig(uniqueID, name, commandTopic, targetHumCmdTopic, targetHumStateTopic string, device Device) HumidifierConfig {
+	return HumidifierConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		CommandTopic:               commandTopic,
+		TargetHumidityCommandTopic: targetHumCmdTopic,
+		TargetHumidityStateTopic:   targetHumStateTopic,
+	}
+}

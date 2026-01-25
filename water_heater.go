@@ -19,3 +19,22 @@ type WaterHeaterConfig struct {
 	TemperatureUnit            TemperatureUnit `json:"temp_unit,omitempty"`
 	Modes                      []string        `json:"modes,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c WaterHeaterConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewWaterHeaterConfig creates a new WaterHeaterConfig.
+func NewWaterHeaterConfig(uniqueID, name, tempCmdTopic, currentTempTopic string, device Device) WaterHeaterConfig {
+	return WaterHeaterConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		TemperatureCommandTopic: tempCmdTopic,
+		CurrentTemperatureTopic: currentTempTopic,
+	}
+}

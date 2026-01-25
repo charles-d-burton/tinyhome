@@ -8,3 +8,9 @@ type ButtonConfig struct {
 	CommandTopic string `json:"cmd_t,omitempty"`
 	PayloadPress string `json:"payload_press,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c ButtonConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}

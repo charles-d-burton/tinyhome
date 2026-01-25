@@ -10,3 +10,21 @@ type ImageConfig struct {
 	ImageURL    string `json:"image_url,omitempty"`
 	UrlTopic    string `json:"url_topic,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c ImageConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewImageConfig creates a new ImageConfig.
+func NewImageConfig(uniqueID, name, imageTopic string, device Device) ImageConfig {
+	return ImageConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		ImageTopic: imageTopic,
+	}
+}

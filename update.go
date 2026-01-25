@@ -13,3 +13,22 @@ type UpdateConfig struct {
 	ReleaseSummary      string `json:"rel_s,omitempty"`
 	EntityPicture       string `json:"ent_pic,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c UpdateConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewUpdateConfig creates a new UpdateConfig.
+func NewUpdateConfig(uniqueID, name, stateTopic, latestVersionTopic string, device Device) UpdateConfig {
+	return UpdateConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+		LatestVersionTopic: latestVersionTopic,
+	}
+}

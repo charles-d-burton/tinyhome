@@ -1,6 +1,9 @@
 package tinyhome
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestMarshalDeviceTrackerConfig(t *testing.T) {
 	t.Parallel()
@@ -11,6 +14,9 @@ func TestMarshalDeviceTrackerConfig(t *testing.T) {
 	tracker := NewDeviceTrackerConfig("tracker_1", "My Tracker", "home/tracker/state", device)
 	tracker.PayloadHome = "home"
 	tracker.PayloadNotHome = "away"
+	tracker.SourceType = "gps"
+	tracker.JsonAttributesTopic = "home/tracker/attrs"
+	tracker.GpsAccuracy = 10
 
 	data, err := MarshalConfig(tracker)
 	if err != nil {
@@ -18,10 +24,27 @@ func TestMarshalDeviceTrackerConfig(t *testing.T) {
 	}
 
 	s := string(data)
-	if !contains(s, "stat_t") {
-		t.Errorf("marshaled data missing 'stat_t': %s", s)
+	checks := []struct {
+		key   string
+		value string
+	}{
+		{"\"uniq_id\"", "\"tracker_1\""},
+		{"\"name\"", "\"My Tracker\""},
+		{"\"stat_t\"", "\"home/tracker/state\""},
+		{"\"pl_home\"", "\"home\""},
+		{"\"pl_not_home\"", "\"away\""},
+		{"\"source_type\"", "\"gps\""},
+		{"\"json_attr_t\"", "\"home/tracker/attrs\""},
 	}
-	if !contains(s, "pl_home") {
-		t.Errorf("marshaled data missing 'pl_home': %s", s)
+
+	for _, check := range checks {
+		pattern := check.key + ":" + check.value
+		if !contains(s, pattern) {
+			t.Errorf("marshaled data missing pattern: %s", pattern)
+		}
+	}
+	
+	if !strings.Contains(s, "\"gps_accuracy\":10") {
+		t.Errorf("marshaled data missing or incorrect gps_accuracy: %s", s)
 	}
 }

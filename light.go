@@ -29,3 +29,22 @@ type LightConfig struct {
 	Optimistic             bool     `json:"opt,omitempty"`
 	Retain                 bool     `json:"ret,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c LightConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewLightConfig creates a new LightConfig.
+func NewLightConfig(uniqueID, name, commandTopic, stateTopic string, device Device) LightConfig {
+	return LightConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

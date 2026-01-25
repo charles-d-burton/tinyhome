@@ -12,3 +12,21 @@ type CameraConfig struct {
 	ImageEncoding string `json:"image_encoding,omitempty"`
 
 }
+
+// String returns the JSON representation of the configuration.
+func (c CameraConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewCameraConfig creates a new CameraConfig with basic fields.
+func NewCameraConfig(uniqueID, name, topic string, device Device) CameraConfig {
+	return CameraConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		Topic: topic,
+	}
+}

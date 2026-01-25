@@ -11,3 +11,21 @@ type DeviceTrackerConfig struct {
 	JsonAttributesTopic string `json:"json_attr_t,omitempty"`
 	GpsAccuracy        int    `json:"gps_accuracy,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c DeviceTrackerConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewDeviceTrackerConfig creates a new DeviceTrackerConfig with basic fields.
+func NewDeviceTrackerConfig(uniqueID, name, stateTopic string, device Device) DeviceTrackerConfig {
+	return DeviceTrackerConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+	}
+}

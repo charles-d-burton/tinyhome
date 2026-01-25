@@ -12,3 +12,21 @@ type LawnMowerConfig struct {
 	Optimistic                  bool   `json:"opt,omitempty"`
 	Retain                      bool   `json:"ret,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c LawnMowerConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewLawnMowerConfig creates a new LawnMowerConfig.
+func NewLawnMowerConfig(uniqueID, name, activityTopic string, device Device) LawnMowerConfig {
+	return LawnMowerConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		ActivityStateTopic: activityTopic,
+	}
+}

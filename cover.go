@@ -19,3 +19,21 @@ type CoverConfig struct {
 	Optimistic       bool   `json:"opt,omitempty"`
 	Retain           bool   `json:"ret,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c CoverConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewCoverConfig creates a new CoverConfig with basic fields.
+func NewCoverConfig(uniqueID, name, commandTopic string, device Device) CoverConfig {
+	return CoverConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

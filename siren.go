@@ -20,3 +20,21 @@ type SirenConfig struct {
 	SupportDuration   bool     `json:"sup_dur,omitempty"`
 	SupportVolume     bool     `json:"sup_vol,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c SirenConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewSirenConfig creates a new SirenConfig.
+func NewSirenConfig(uniqueID, name, commandTopic string, device Device) SirenConfig {
+	return SirenConfig{
+		EntityConfig: EntityConfig{
+			UniqueID: uniqueID,
+			Name:     name,
+			Device:   device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

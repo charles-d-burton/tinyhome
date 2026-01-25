@@ -20,3 +20,22 @@ type ValveConfig struct {
 	Retain           bool   `json:"ret,omitempty"`
 	ReportsPosition  bool   `json:"reports_position,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c ValveConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewValveConfig creates a new ValveConfig.
+func NewValveConfig(uniqueID, name, commandTopic, stateTopic string, device Device) ValveConfig {
+	return ValveConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

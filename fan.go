@@ -22,3 +22,22 @@ type FanConfig struct {
 	Optimistic             bool   `json:"opt,omitempty"`
 	Retain                 bool   `json:"ret,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c FanConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewFanConfig creates a new FanConfig.
+func NewFanConfig(uniqueID, name, commandTopic, stateTopic string, device Device) FanConfig {
+	return FanConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

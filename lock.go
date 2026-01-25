@@ -17,3 +17,22 @@ type LockConfig struct {
 	Optimistic         bool   `json:"opt,omitempty"`
 	Retain             bool   `json:"ret,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c LockConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewLockConfig creates a new LockConfig.
+func NewLockConfig(uniqueID, name, commandTopic, stateTopic string, device Device) LockConfig {
+	return LockConfig{
+		EntityConfig: EntityConfig{
+			UniqueID:   uniqueID,
+			Name:       name,
+			StateTopic: stateTopic,
+			Device:     device,
+		},
+		CommandTopic: commandTopic,
+	}
+}

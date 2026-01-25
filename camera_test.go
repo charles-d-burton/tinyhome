@@ -17,14 +17,20 @@ func TestMarshalCameraConfig(t *testing.T) {
 	}
 
 	s := string(data)
-	// Check for specific camera fields
-	if !contains(s, "\"t\"") {
-		t.Errorf("marshaled data missing 't': %s", s)
+	checks := []struct {
+		key   string
+		value string
+	}{
+		{"\"uniq_id\"", "\"cam_1\""},
+		{"\"name\"", "\"My Camera\""},
+		{"\"t\"", "\"camera/topic\""},
+		{"\"image_encoding\"", "\"b64\""},
 	}
-	if !contains(s, "image_encoding") {
-		t.Errorf("marshaled data missing 'image_encoding': %s", s)
-	}
-	if !contains(s, "b64") {
-		t.Errorf("marshaled data missing 'b64' value: %s", s)
+
+	for _, check := range checks {
+		pattern := check.key + ":" + check.value
+		if !contains(s, pattern) {
+			t.Errorf("marshaled data missing pattern: %s", pattern)
+		}
 	}
 }

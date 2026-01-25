@@ -11,3 +11,21 @@ type DeviceTriggerConfig struct {
 	SubType        string `json:"stype,omitempty"`
 	Device         Device `json:"dev,omitempty"`
 }
+
+// String returns the JSON representation of the configuration.
+func (c DeviceTriggerConfig) String() string {
+	data, _ := MarshalConfig(c)
+	return string(data)
+}
+
+// NewDeviceTriggerConfig creates a new DeviceTriggerConfig.
+func NewDeviceTriggerConfig(atype, subtype, triggerType, topic, payload string, device Device) DeviceTriggerConfig {
+	return DeviceTriggerConfig{
+		AutomationType: atype,
+		SubType:        subtype,
+		Type:           triggerType,
+		Topic:          topic,
+		Payload:        payload,
+		Device:         device,
+	}
+}
