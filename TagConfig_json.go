@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type TagConfig_json struct {
 }
-func (json TagConfig_json) Type() interface{} {
+func (json TagConfig_json) Type() any {
   var val TagConfig
   return val
 }
-func (json TagConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json TagConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   TagConfig_json_unmarshal(iter, out.(*TagConfig))
 }
-func (json TagConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json TagConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   TagConfig_json_marshal(stream, val.(TagConfig))
 }
 func TagConfig_json_unmarshal(iter *jsoniter.Iterator, out *TagConfig) {
@@ -26,7 +26,7 @@ func TagConfig_json_unmarshal(iter *jsoniter.Iterator, out *TagConfig) {
 }
 func TagConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out *TagConfig) bool {
   switch {
-  case field == `topic`:
+  case field == `t`:
     iter.ReadString(&(*out).Topic)
     return true
   case field == `val_tpl`:
@@ -44,7 +44,7 @@ func TagConfig_json_marshal(stream *jsoniter.Stream, val TagConfig) {
     stream.WriteObjectTail()
 }
 func TagConfig_json_marshal_field(stream *jsoniter.Stream, val TagConfig) {
-    stream.WriteObjectField(`topic`)
+    stream.WriteObjectField(`t`)
     stream.WriteString(val.Topic)
     stream.WriteMore()
     stream.WriteObjectField(`val_tpl`)

@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type LightConfig_json struct {
 }
-func (json LightConfig_json) Type() interface{} {
+func (json LightConfig_json) Type() any {
   var val LightConfig
   return val
 }
-func (json LightConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json LightConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   LightConfig_json_unmarshal(iter, out.(*LightConfig))
 }
-func (json LightConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json LightConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   LightConfig_json_marshal(stream, val.(LightConfig))
 }
 func LightConfig_json_unmarshal(iter *jsoniter.Iterator, out *LightConfig) {
@@ -39,13 +39,13 @@ func LightConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out
   case field == `bri_stat_t`:
     iter.ReadString(&(*out).BrightnessStateTopic)
     return true
-  case field == `clr_mode`:
+  case field == `clrm`:
     iter.ReadBool(&(*out).ColorMode)
     return true
-  case field == `clrm_cmd_t`:
+  case field == `clr_temp_cmd_t`:
     iter.ReadString(&(*out).ColorTempCommandTopic)
     return true
-  case field == `clrm_stat_t`:
+  case field == `clr_temp_stat_t`:
     iter.ReadString(&(*out).ColorTempStateTopic)
     return true
   case field == `fx_cmd_t`:
@@ -84,7 +84,7 @@ func LightConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out
   case field == `xy_stat_t`:
     iter.ReadString(&(*out).XyStateTopic)
     return true
-  case field == `white_cmd_t`:
+  case field == `whit_cmd_t`:
     iter.ReadString(&(*out).WhiteCommandTopic)
     return true
   case field == `sup_clrm`:
@@ -148,13 +148,13 @@ func LightConfig_json_marshal_field(stream *jsoniter.Stream, val LightConfig) {
     stream.WriteObjectField(`bri_stat_t`)
     stream.WriteString(val.BrightnessStateTopic)
     stream.WriteMore()
-    stream.WriteObjectField(`clr_mode`)
+    stream.WriteObjectField(`clrm`)
     stream.WriteBool(val.ColorMode)
     stream.WriteMore()
-    stream.WriteObjectField(`clrm_cmd_t`)
+    stream.WriteObjectField(`clr_temp_cmd_t`)
     stream.WriteString(val.ColorTempCommandTopic)
     stream.WriteMore()
-    stream.WriteObjectField(`clrm_stat_t`)
+    stream.WriteObjectField(`clr_temp_stat_t`)
     stream.WriteString(val.ColorTempStateTopic)
     stream.WriteMore()
     stream.WriteObjectField(`fx_cmd_t`)
@@ -193,7 +193,7 @@ func LightConfig_json_marshal_field(stream *jsoniter.Stream, val LightConfig) {
     stream.WriteObjectField(`xy_stat_t`)
     stream.WriteString(val.XyStateTopic)
     stream.WriteMore()
-    stream.WriteObjectField(`white_cmd_t`)
+    stream.WriteObjectField(`whit_cmd_t`)
     stream.WriteString(val.WhiteCommandTopic)
     stream.WriteMore()
     stream.WriteObjectField(`sup_clrm`)

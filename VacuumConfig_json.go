@@ -66,7 +66,7 @@ func VacuumConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, ou
   case field == `fanspd_tpl`:
     iter.ReadString(&(*out).FanSpeedTemplate)
     return true
-  case field == `fanspd_list`:
+  case field == `fanspd_lst`:
     VacuumConfig_array1_json_unmarshal(iter, &(*out).FanSpeedList)
     return true
   case field == `pl_cln_spot`:
@@ -187,7 +187,7 @@ func VacuumConfig_json_marshal_field(stream *jsoniter.Stream, val VacuumConfig) 
     stream.WriteObjectField(`fanspd_tpl`)
     stream.WriteString(val.FanSpeedTemplate)
     stream.WriteMore()
-    stream.WriteObjectField(`fanspd_list`)
+    stream.WriteObjectField(`fanspd_lst`)
     VacuumConfig_array3_json_marshal(stream, val.FanSpeedList)
     stream.WriteMore()
     stream.WriteObjectField(`pl_cln_spot`)

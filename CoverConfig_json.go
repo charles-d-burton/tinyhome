@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type CoverConfig_json struct {
 }
-func (json CoverConfig_json) Type() interface{} {
+func (json CoverConfig_json) Type() any {
   var val CoverConfig
   return val
 }
-func (json CoverConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json CoverConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   CoverConfig_json_unmarshal(iter, out.(*CoverConfig))
 }
-func (json CoverConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json CoverConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   CoverConfig_json_marshal(stream, val.(CoverConfig))
 }
 func CoverConfig_json_unmarshal(iter *jsoniter.Iterator, out *CoverConfig) {

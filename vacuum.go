@@ -16,7 +16,7 @@ type VacuumConfig struct {
 	ErrorTemplate         string   `json:"err_tpl,omitempty"`
 	FanSpeedTopic         string   `json:"fanspd_t,omitempty"`
 	FanSpeedTemplate      string   `json:"fanspd_tpl,omitempty"`
-	FanSpeedList          []string `json:"fanspd_list,omitempty"`
+	FanSpeedList          []string `json:"fanspd_lst,omitempty"`
 	PayloadCleanSpot      string   `json:"pl_cln_spot,omitempty"`
 	PayloadLocate         string   `json:"pl_loc,omitempty"`
 	PayloadReturnToBase   string   `json:"pl_ret,omitempty"`

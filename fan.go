@@ -6,8 +6,8 @@ type FanConfig struct {
 	CommandTopic           string `json:"cmd_t,omitempty"`
 	PercentageCommandTopic string `json:"pct_cmd_t,omitempty"`
 	PercentageStateTopic   string `json:"pct_stat_t,omitempty"`
-	PresetModeCommandTopic string `json:"pr_mode_cmd_t,omitempty"`
-	PresetModeStateTopic   string `json:"pr_mode_stat_t,omitempty"`
+	PresetModeCommandTopic string `json:"pres_mode_cmd_t,omitempty"`
+	PresetModeStateTopic   string `json:"pres_mode_stat_t,omitempty"`
 	OscillateCommandTopic  string `json:"osc_cmd_t,omitempty"`
 	OscillateStateTopic    string `json:"osc_stat_t,omitempty"`
 	PayloadOff             string `json:"pl_off,omitempty"`

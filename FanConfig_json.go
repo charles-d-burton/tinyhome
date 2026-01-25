@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type FanConfig_json struct {
 }
-func (json FanConfig_json) Type() interface{} {
+func (json FanConfig_json) Type() any {
   var val FanConfig
   return val
 }
-func (json FanConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json FanConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   FanConfig_json_unmarshal(iter, out.(*FanConfig))
 }
-func (json FanConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json FanConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   FanConfig_json_marshal(stream, val.(FanConfig))
 }
 func FanConfig_json_unmarshal(iter *jsoniter.Iterator, out *FanConfig) {
@@ -36,10 +36,10 @@ func FanConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out *
   case field == `pct_stat_t`:
     iter.ReadString(&(*out).PercentageStateTopic)
     return true
-  case field == `pr_mode_cmd_t`:
+  case field == `pres_mode_cmd_t`:
     iter.ReadString(&(*out).PresetModeCommandTopic)
     return true
-  case field == `pr_mode_stat_t`:
+  case field == `pres_mode_stat_t`:
     iter.ReadString(&(*out).PresetModeStateTopic)
     return true
   case field == `osc_cmd_t`:
@@ -88,10 +88,10 @@ func FanConfig_json_marshal_field(stream *jsoniter.Stream, val FanConfig) {
     stream.WriteObjectField(`pct_stat_t`)
     stream.WriteString(val.PercentageStateTopic)
     stream.WriteMore()
-    stream.WriteObjectField(`pr_mode_cmd_t`)
+    stream.WriteObjectField(`pres_mode_cmd_t`)
     stream.WriteString(val.PresetModeCommandTopic)
     stream.WriteMore()
-    stream.WriteObjectField(`pr_mode_stat_t`)
+    stream.WriteObjectField(`pres_mode_stat_t`)
     stream.WriteString(val.PresetModeStateTopic)
     stream.WriteMore()
     stream.WriteObjectField(`osc_cmd_t`)

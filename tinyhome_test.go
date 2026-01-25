@@ -22,11 +22,12 @@ func TestMarshalConfig(t *testing.T) {
 	sensor := SensorConfig{
 		EntityConfig: EntityConfig{
 			Name:       "Test Sensor",
-			UniqueID:   "test_sensor_123",
-			StateTopic: "home/sensor/state",
-			Device:     device,
+			UniqueID:          "test_sensor_123",
+			StateTopic:        "home/sensor/state",
+			Device:            device,
 		},
-		StateClass: "measurement",
+		StateClass:        StateClassMeasurement,
+		UnitOfMeasurement: UnitCelsius,
 	}
 
 	data, err := MarshalConfig(sensor)
@@ -61,8 +62,8 @@ func TestMarshalCameraConfig(t *testing.T) {
 
 	s := string(data)
 	// Check for specific camera fields
-	if !contains(s, "topic") {
-		t.Errorf("marshaled data missing 'topic': %s", s)
+	if !contains(s, "\"t\"") {
+		t.Errorf("marshaled data missing 't': %s", s)
 	}
 	if !contains(s, "image_encoding") {
 		t.Errorf("marshaled data missing 'image_encoding': %s", s)
@@ -123,8 +124,8 @@ func TestMarshalClimateConfig(t *testing.T) {
 	if !contains(s, "mode_cmd_t") {
 		t.Errorf("marshaled data missing 'mode_cmd_t': %s", s)
 	}
-	if !contains(s, "min_temp") {
-		t.Errorf("marshaled data missing 'min_temp': %s", s)
+	if !contains(s, "temp_min") {
+		t.Errorf("marshaled data missing 'temp_min': %s", s)
 	}
 }
 
@@ -291,7 +292,7 @@ func TestMarshalTagConfig(t *testing.T) {
 	cfg := NewTagConfig("tag/scanned", device)
 	data, _ := MarshalConfig(cfg)
 	s := string(data)
-	if !contains(s, "topic") {
+	if !contains(s, "\"t\"") {
 		t.Errorf("missing tag fields: %s", s)
 	}
 }
@@ -393,8 +394,33 @@ func TestMarshalState(t *testing.T) {
 	if err != nil {
 		t.Fatalf("MarshalState failed: %v", err)
 	}
-	if !contains(string(data), "identifiers") {
-		t.Error("MarshalState missing identifiers")
+	if !contains(string(data), "ids") {
+		t.Error("MarshalState missing ids")
+	}
+}
+
+func TestTopicBuilder(t *testing.T) {
+	t.Parallel()
+	tb := NewTopicBuilder("home", "living_room")
+
+	expectedState := "home/living_room/temp/state"
+	if got := tb.StateTopic("temp"); got != expectedState {
+		t.Errorf("StateTopic: expected %s, got %s", expectedState, got)
+	}
+
+	expectedCmd := "home/living_room/light/set"
+	if got := tb.CommandTopic("light"); got != expectedCmd {
+		t.Errorf("CommandTopic: expected %s, got %s", expectedCmd, got)
+	}
+
+	expectedAvail := "home/living_room/status"
+	if got := tb.AvailabilityTopic(); got != expectedAvail {
+		t.Errorf("AvailabilityTopic: expected %s, got %s", expectedAvail, got)
+	}
+	
+	expectedCustom := "home/living_room/camera/image"
+	if got := tb.Topic("camera", "image"); got != expectedCustom {
+		t.Errorf("Topic: expected %s, got %s", expectedCustom, got)
 	}
 }
 

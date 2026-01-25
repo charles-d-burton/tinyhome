@@ -40,6 +40,43 @@ const (
 	ComponentWaterHeater   = "water_heater"
 )
 
+// Device classes for entities
+const (
+	DeviceClassBattery          = "battery"
+	DeviceClassCO               = "carbon_monoxide"
+	DeviceClassCO2              = "carbon_dioxide"
+	DeviceClassCurrent          = "current"
+	DeviceClassEnergy           = "energy"
+	DeviceClassFrequency        = "frequency"
+	DeviceClassGas              = "gas"
+	DeviceClassHumidity         = "humidity"
+	DeviceClassIlluminance      = "illuminance"
+	DeviceClassMonetary         = "monetary"
+	DeviceClassNitrogenDioxide  = "nitrogen_dioxide"
+	DeviceClassNitrogenMonoxide = "nitrogen_monoxide"
+	DeviceClassNitrousOxide     = "nitrous_oxide"
+	DeviceClassOzone            = "ozone"
+	DeviceClassPM1              = "pm1"
+	DeviceClassPM10             = "pm10"
+	DeviceClassPM25             = "pm25"
+	DeviceClassPower            = "power"
+	DeviceClassPowerFactor      = "power_factor"
+	DeviceClassPressure         = "pressure"
+	DeviceClassSignalStrength   = "signal_strength"
+	DeviceClassSulphurDioxide   = "sulphur_dioxide"
+	DeviceClassTemperature      = "temperature"
+	DeviceClassTimestamp        = "timestamp"
+	DeviceClassVolatileOrganic  = "volatile_organic_compounds"
+	DeviceClassVoltage          = "voltage"
+)
+
+// State classes for sensors
+const (
+	StateClassMeasurement     = "measurement"
+	StateClassTotal           = "total"
+	StateClassTotalIncreasing = "total_increasing"
+)
+
 // DiscoveryTopic returns the MQTT topic to publish a discovery configuration.
 func DiscoveryTopic(prefix, component, objectID string) string {
 	if prefix == "" {

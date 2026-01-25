@@ -22,8 +22,8 @@ go get github.com/charles-d-burton/tinyhome
 | Category | Components |
 | :--- | :--- |
 | **Sensors** | `sensor`, `binary_sensor`, `number`, `select`, `text`, `update` |
-| **Controls** | `switch`, `button`, `light`, `cover`, `fan`, `lock`, `humidifier`, `valve`, `water_heater`, `siren` |
-| **Others** | `camera`, `image`, `climate`, `device_tracker`, `device_trigger`, `event`, `notify`, `scene`, `tag` |
+| **Controls** | `switch`, `button`, `light`, `cover`, `fan`, `lock`, `humidifier`, `valve`, `water_heater`, `siren`, `vacuum` |
+| **Others** | `camera`, `image`, `climate`, `device_tracker`, `device_automation`, `event`, `lawn_mower`, `notify`, `scene`, `tag` |
 
 ## Usage
 
@@ -41,6 +41,10 @@ device := tinyhome.NewDevice("my_esp32_device_id", "Living Room Node")
 device.Model = "ESP32-C3"
 device.Manufacturer = "My Custom Maker"
 device.SwVersion = "1.0.0"
+
+// Create a topic builder for this device
+// Topics will follow: home/living_room/<entity>/<action>
+topics := tinyhome.NewTopicBuilder("home", "living_room")
 ```
 
 ### 2. Create Entity Configurations
@@ -54,12 +58,12 @@ Use the helper functions to create configurations for your sensors and controls.
 tempSensor := tinyhome.NewSensorConfig(
     "living_room_temp",
     "Temperature",
-    "home/living_room/temp/state",
+    topics.StateTopic("temp"),
     device,
 )
-tempSensor.UnitOfMeasurement = "°C"
-tempSensor.DeviceClass = "temperature"
-tempSensor.StateClass = "measurement"
+tempSensor.UnitOfMeasurement = tinyhome.UnitCelsius
+tempSensor.DeviceClass = tinyhome.DeviceClassTemperature
+tempSensor.StateClass = tinyhome.StateClassMeasurement
 ```
 
 #### Example: Light
@@ -69,11 +73,11 @@ tempSensor.StateClass = "measurement"
 light := tinyhome.NewLightConfig(
     "living_room_light",
     "Main Light",
-    "home/living_room/light/set",
-    "home/living_room/light/state",
+    topics.CommandTopic("light"),
+    topics.StateTopic("light"),
     device,
 )
-light.BrightnessCommandTopic = "home/living_room/light/brightness/set"
+light.BrightnessCommandTopic = topics.Topic("light", "brightness/set")
 light.BrightnessScale = 255
 ```
 
@@ -83,8 +87,11 @@ Serialize the configurations to JSON and determine the correct topic to publish 
 
 ```go
 // 1. Get the Discovery Topic
-// Format: homeassistant/<component>/<node_id>/config
-topic := tinyhome.DiscoveryTopic("homeassistant", tinyhome.ComponentSensor, "living_room_temp")
+// Format: <prefix>/<component>/<node_id>/config
+topic := tinyhome.DiscoveryTopic(tinyhome.DefaultDiscoveryPrefix, tinyhome.ComponentSensor, "living_room_temp")
+
+// Alternatively, use an empty string for the default prefix ("homeassistant")
+// topic := tinyhome.DiscoveryTopic("", tinyhome.ComponentSensor, "living_room_temp")
 
 // 2. Marshal the Payload
 // Uses the optimized jsoniter-tinygo adapters
@@ -103,7 +110,7 @@ You can use standard JSON marshaling or simple strings to update state, but `tin
 
 ```go
 // Publishing state
-mqttClient.Publish("home/living_room/temp/state", 0, false, []byte("24.5"))
+mqttClient.Publish(topics.StateTopic("temp"), 0, false, []byte("24.5"))
 ```
 
 ## Advanced: Custom Code Generation

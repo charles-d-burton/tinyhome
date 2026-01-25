@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type SirenConfig_json struct {
 }
-func (json SirenConfig_json) Type() interface{} {
+func (json SirenConfig_json) Type() any {
   var val SirenConfig
   return val
 }
-func (json SirenConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json SirenConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   SirenConfig_json_unmarshal(iter, out.(*SirenConfig))
 }
-func (json SirenConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json SirenConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   SirenConfig_json_marshal(stream, val.(SirenConfig))
 }
 func SirenConfig_json_unmarshal(iter *jsoniter.Iterator, out *SirenConfig) {

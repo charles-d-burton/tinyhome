@@ -16,5 +16,5 @@ type ValveConfig struct {
 	StateTopic       string `json:"stat_t,omitempty"`
 	Optimistic       bool   `json:"opt,omitempty"`
 	Retain           bool   `json:"ret,omitempty"`
-	ReportsPosition  bool   `json:"rep_pos,omitempty"`
+	ReportsPosition  bool   `json:"reports_position,omitempty"`
 }

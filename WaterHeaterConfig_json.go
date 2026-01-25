@@ -33,10 +33,10 @@ func WaterHeaterConfig_json_unmarshal_field(iter *jsoniter.Iterator, field strin
   case field == `mode_stat_t`:
     iter.ReadString(&(*out).ModeStateTopic)
     return true
-  case field == `pwr_cmd_t`:
+  case field == `pow_cmd_t`:
     iter.ReadString(&(*out).PowerCommandTopic)
     return true
-  case field == `pwr_stat_t`:
+  case field == `pow_stat_t`:
     iter.ReadString(&(*out).PowerStateTopic)
     return true
   case field == `temp_cmd_t`:
@@ -51,17 +51,17 @@ func WaterHeaterConfig_json_unmarshal_field(iter *jsoniter.Iterator, field strin
   case field == `curr_temp_tpl`:
     iter.ReadString(&(*out).CurrentTemperatureTemplate)
     return true
-  case field == `min_temp`:
+  case field == `temp_min`:
     iter.ReadFloat64(&(*out).MinTemp)
     return true
-  case field == `max_temp`:
+  case field == `temp_max`:
     iter.ReadFloat64(&(*out).MaxTemp)
     return true
   case field == `precision`:
     iter.ReadFloat64(&(*out).Precision)
     return true
-  case field == `unit_of_meas`:
-    iter.ReadString(&(*out).TemperatureUnit)
+  case field == `temp_unit`:
+    TemperatureUnit_json_unmarshal(iter, &(*out).TemperatureUnit)
     return true
   case field == `modes`:
     WaterHeaterConfig_array1_json_unmarshal(iter, &(*out).Modes)
@@ -100,10 +100,10 @@ func WaterHeaterConfig_json_marshal_field(stream *jsoniter.Stream, val WaterHeat
     stream.WriteObjectField(`mode_stat_t`)
     stream.WriteString(val.ModeStateTopic)
     stream.WriteMore()
-    stream.WriteObjectField(`pwr_cmd_t`)
+    stream.WriteObjectField(`pow_cmd_t`)
     stream.WriteString(val.PowerCommandTopic)
     stream.WriteMore()
-    stream.WriteObjectField(`pwr_stat_t`)
+    stream.WriteObjectField(`pow_stat_t`)
     stream.WriteString(val.PowerStateTopic)
     stream.WriteMore()
     stream.WriteObjectField(`temp_cmd_t`)
@@ -118,17 +118,17 @@ func WaterHeaterConfig_json_marshal_field(stream *jsoniter.Stream, val WaterHeat
     stream.WriteObjectField(`curr_temp_tpl`)
     stream.WriteString(val.CurrentTemperatureTemplate)
     stream.WriteMore()
-    stream.WriteObjectField(`min_temp`)
+    stream.WriteObjectField(`temp_min`)
     stream.WriteFloat64(val.MinTemp)
     stream.WriteMore()
-    stream.WriteObjectField(`max_temp`)
+    stream.WriteObjectField(`temp_max`)
     stream.WriteFloat64(val.MaxTemp)
     stream.WriteMore()
     stream.WriteObjectField(`precision`)
     stream.WriteFloat64(val.Precision)
     stream.WriteMore()
-    stream.WriteObjectField(`unit_of_meas`)
-    stream.WriteString(val.TemperatureUnit)
+    stream.WriteObjectField(`temp_unit`)
+    TemperatureUnit_json_marshal(stream, val.TemperatureUnit)
     stream.WriteMore()
     stream.WriteObjectField(`modes`)
     WaterHeaterConfig_array2_json_marshal(stream, val.Modes)

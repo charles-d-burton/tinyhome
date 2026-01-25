@@ -3,13 +3,13 @@ package tinyhome
 //go:generate go run github.com/json-iterator/tinygo/gen
 type LightConfig struct {
 	EntityConfig
-	CommandTopic          string   `json:"cmd_t,omitempty"`
+	CommandTopic           string   `json:"cmd_t,omitempty"`
 	BrightnessCommandTopic string   `json:"bri_cmd_t,omitempty"`
 	BrightnessScale        int      `json:"bri_scl,omitempty"`
 	BrightnessStateTopic   string   `json:"bri_stat_t,omitempty"`
-	ColorMode              bool     `json:"clr_mode,omitempty"`
-	ColorTempCommandTopic  string   `json:"clrm_cmd_t,omitempty"`
-	ColorTempStateTopic    string   `json:"clrm_stat_t,omitempty"`
+	ColorMode              bool     `json:"clrm,omitempty"`
+	ColorTempCommandTopic  string   `json:"clr_temp_cmd_t,omitempty"`
+	ColorTempStateTopic    string   `json:"clr_temp_stat_t,omitempty"`
 	EffectCommandTopic     string   `json:"fx_cmd_t,omitempty"`
 	EffectList             []string `json:"fx_list,omitempty"`
 	EffectStateTopic       string   `json:"fx_stat_t,omitempty"`
@@ -22,6 +22,6 @@ type LightConfig struct {
 	RgbStateTopic          string   `json:"rgb_stat_t,omitempty"`
 	XyCommandTopic         string   `json:"xy_cmd_t,omitempty"`
 	XyStateTopic           string   `json:"xy_stat_t,omitempty"`
-	WhiteCommandTopic      string   `json:"white_cmd_t,omitempty"`
+	WhiteCommandTopic      string   `json:"whit_cmd_t,omitempty"`
 	SupportedColorModes    []string `json:"sup_clrm,omitempty"`
 }

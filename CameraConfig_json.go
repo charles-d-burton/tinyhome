@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type CameraConfig_json struct {
 }
-func (json CameraConfig_json) Type() interface{} {
+func (json CameraConfig_json) Type() any {
   var val CameraConfig
   return val
 }
-func (json CameraConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json CameraConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   CameraConfig_json_unmarshal(iter, out.(*CameraConfig))
 }
-func (json CameraConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json CameraConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   CameraConfig_json_marshal(stream, val.(CameraConfig))
 }
 func CameraConfig_json_unmarshal(iter *jsoniter.Iterator, out *CameraConfig) {
@@ -27,7 +27,7 @@ func CameraConfig_json_unmarshal(iter *jsoniter.Iterator, out *CameraConfig) {
 func CameraConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out *CameraConfig) bool {
   if EntityConfig_json_unmarshal_field(iter, field, &out.EntityConfig) { return true }
   switch {
-  case field == `topic`:
+  case field == `t`:
     iter.ReadString(&(*out).Topic)
     return true
   case field == `image_encoding`:
@@ -43,7 +43,7 @@ func CameraConfig_json_marshal(stream *jsoniter.Stream, val CameraConfig) {
 }
 func CameraConfig_json_marshal_field(stream *jsoniter.Stream, val CameraConfig) {
     EntityConfig_json_marshal_field(stream, val.EntityConfig)
-    stream.WriteObjectField(`topic`)
+    stream.WriteObjectField(`t`)
     stream.WriteString(val.Topic)
     stream.WriteMore()
     stream.WriteObjectField(`image_encoding`)

@@ -66,7 +66,7 @@ func ValveConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out
   case field == `ret`:
     iter.ReadBool(&(*out).Retain)
     return true
-  case field == `rep_pos`:
+  case field == `reports_position`:
     iter.ReadBool(&(*out).ReportsPosition)
     return true
   }
@@ -118,7 +118,7 @@ func ValveConfig_json_marshal_field(stream *jsoniter.Stream, val ValveConfig) {
     stream.WriteObjectField(`ret`)
     stream.WriteBool(val.Retain)
     stream.WriteMore()
-    stream.WriteObjectField(`rep_pos`)
+    stream.WriteObjectField(`reports_position`)
     stream.WriteBool(val.ReportsPosition)
     stream.WriteMore()
 }
