@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type DeviceTriggerConfig_json struct {
 }
-func (json DeviceTriggerConfig_json) Type() any {
+func (json DeviceTriggerConfig_json) Type() interface{} {
   var val DeviceTriggerConfig
   return val
 }
-func (json DeviceTriggerConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json DeviceTriggerConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   DeviceTriggerConfig_json_unmarshal(iter, out.(*DeviceTriggerConfig))
 }
-func (json DeviceTriggerConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json DeviceTriggerConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   DeviceTriggerConfig_json_marshal(stream, val.(DeviceTriggerConfig))
 }
 func DeviceTriggerConfig_json_unmarshal(iter *jsoniter.Iterator, out *DeviceTriggerConfig) {

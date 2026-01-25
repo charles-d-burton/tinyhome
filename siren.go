@@ -1,5 +1,7 @@
 package tinyhome
 
+// SirenConfig is the configuration for a siren.
+// Source: https://www.home-assistant.io/integrations/siren.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type SirenConfig struct {
 	EntityConfig

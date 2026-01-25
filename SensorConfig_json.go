@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type SensorConfig_json struct {
 }
-func (json SensorConfig_json) Type() any {
+func (json SensorConfig_json) Type() interface{} {
   var val SensorConfig
   return val
 }
-func (json SensorConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json SensorConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   SensorConfig_json_unmarshal(iter, out.(*SensorConfig))
 }
-func (json SensorConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json SensorConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   SensorConfig_json_marshal(stream, val.(SensorConfig))
 }
 func SensorConfig_json_unmarshal(iter *jsoniter.Iterator, out *SensorConfig) {
@@ -36,6 +36,12 @@ func SensorConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, ou
   case field == `sug_dsp_prc`:
     iter.ReadInt(&(*out).SuggestedDisplayPrecision)
     return true
+  case field == `exp_aft`:
+    iter.ReadInt(&(*out).ExpireAfter)
+    return true
+  case field == `frc_upd`:
+    iter.ReadBool(&(*out).ForceUpdate)
+    return true
   }
   return false
 }
@@ -54,5 +60,11 @@ func SensorConfig_json_marshal_field(stream *jsoniter.Stream, val SensorConfig) 
     stream.WriteMore()
     stream.WriteObjectField(`sug_dsp_prc`)
     stream.WriteInt(val.SuggestedDisplayPrecision)
+    stream.WriteMore()
+    stream.WriteObjectField(`exp_aft`)
+    stream.WriteInt(val.ExpireAfter)
+    stream.WriteMore()
+    stream.WriteObjectField(`frc_upd`)
+    stream.WriteBool(val.ForceUpdate)
     stream.WriteMore()
 }

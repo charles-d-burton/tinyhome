@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type CameraConfig_json struct {
 }
-func (json CameraConfig_json) Type() any {
+func (json CameraConfig_json) Type() interface{} {
   var val CameraConfig
   return val
 }
-func (json CameraConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json CameraConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   CameraConfig_json_unmarshal(iter, out.(*CameraConfig))
 }
-func (json CameraConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json CameraConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   CameraConfig_json_marshal(stream, val.(CameraConfig))
 }
 func CameraConfig_json_unmarshal(iter *jsoniter.Iterator, out *CameraConfig) {

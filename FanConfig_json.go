@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type FanConfig_json struct {
 }
-func (json FanConfig_json) Type() any {
+func (json FanConfig_json) Type() interface{} {
   var val FanConfig
   return val
 }
-func (json FanConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json FanConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   FanConfig_json_unmarshal(iter, out.(*FanConfig))
 }
-func (json FanConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json FanConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   FanConfig_json_marshal(stream, val.(FanConfig))
 }
 func FanConfig_json_unmarshal(iter *jsoniter.Iterator, out *FanConfig) {
@@ -69,6 +69,12 @@ func FanConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out *
   case field == `spd_rng_max`:
     iter.ReadInt(&(*out).SpeedRangeMax)
     return true
+  case field == `opt`:
+    iter.ReadBool(&(*out).Optimistic)
+    return true
+  case field == `ret`:
+    iter.ReadBool(&(*out).Retain)
+    return true
   }
   return false
 }
@@ -120,5 +126,11 @@ func FanConfig_json_marshal_field(stream *jsoniter.Stream, val FanConfig) {
     stream.WriteMore()
     stream.WriteObjectField(`spd_rng_max`)
     stream.WriteInt(val.SpeedRangeMax)
+    stream.WriteMore()
+    stream.WriteObjectField(`opt`)
+    stream.WriteBool(val.Optimistic)
+    stream.WriteMore()
+    stream.WriteObjectField(`ret`)
+    stream.WriteBool(val.Retain)
     stream.WriteMore()
 }

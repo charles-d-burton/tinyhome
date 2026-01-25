@@ -1,5 +1,7 @@
 package tinyhome
 
+// ImageConfig is the configuration for an image.
+// Source: https://www.home-assistant.io/integrations/image.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type ImageConfig struct {
 	EntityConfig

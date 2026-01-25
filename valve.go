@@ -1,5 +1,7 @@
 package tinyhome
 
+// ValveConfig is the configuration for a valve.
+// Source: https://www.home-assistant.io/integrations/valve.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type ValveConfig struct {
 	EntityConfig

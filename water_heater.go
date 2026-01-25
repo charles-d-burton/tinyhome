@@ -1,5 +1,7 @@
 package tinyhome
 
+// WaterHeaterConfig is the configuration for a water heater.
+// Source: https://www.home-assistant.io/integrations/water_heater.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type WaterHeaterConfig struct {
 	EntityConfig

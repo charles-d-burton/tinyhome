@@ -1,5 +1,7 @@
 package tinyhome
 
+// LightConfig is the configuration for a light.
+// Source: https://www.home-assistant.io/integrations/light.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type LightConfig struct {
 	EntityConfig
@@ -24,4 +26,6 @@ type LightConfig struct {
 	XyStateTopic           string   `json:"xy_stat_t,omitempty"`
 	WhiteCommandTopic      string   `json:"whit_cmd_t,omitempty"`
 	SupportedColorModes    []string `json:"sup_clrm,omitempty"`
+	Optimistic             bool     `json:"opt,omitempty"`
+	Retain                 bool     `json:"ret,omitempty"`
 }

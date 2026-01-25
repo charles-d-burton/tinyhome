@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type LightConfig_json struct {
 }
-func (json LightConfig_json) Type() any {
+func (json LightConfig_json) Type() interface{} {
   var val LightConfig
   return val
 }
-func (json LightConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json LightConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   LightConfig_json_unmarshal(iter, out.(*LightConfig))
 }
-func (json LightConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json LightConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   LightConfig_json_marshal(stream, val.(LightConfig))
 }
 func LightConfig_json_unmarshal(iter *jsoniter.Iterator, out *LightConfig) {
@@ -89,6 +89,12 @@ func LightConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out
     return true
   case field == `sup_clrm`:
     LightConfig_array2_json_unmarshal(iter, &(*out).SupportedColorModes)
+    return true
+  case field == `opt`:
+    iter.ReadBool(&(*out).Optimistic)
+    return true
+  case field == `ret`:
+    iter.ReadBool(&(*out).Retain)
     return true
   }
   return false
@@ -198,6 +204,12 @@ func LightConfig_json_marshal_field(stream *jsoniter.Stream, val LightConfig) {
     stream.WriteMore()
     stream.WriteObjectField(`sup_clrm`)
     LightConfig_array4_json_marshal(stream, val.SupportedColorModes)
+    stream.WriteMore()
+    stream.WriteObjectField(`opt`)
+    stream.WriteBool(val.Optimistic)
+    stream.WriteMore()
+    stream.WriteObjectField(`ret`)
+    stream.WriteBool(val.Retain)
     stream.WriteMore()
 }
 func LightConfig_array3_json_marshal (stream *jsoniter.Stream, val []string) {

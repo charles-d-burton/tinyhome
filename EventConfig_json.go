@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type EventConfig_json struct {
 }
-func (json EventConfig_json) Type() any {
+func (json EventConfig_json) Type() interface{} {
   var val EventConfig
   return val
 }
-func (json EventConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json EventConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   EventConfig_json_unmarshal(iter, out.(*EventConfig))
 }
-func (json EventConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json EventConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   EventConfig_json_marshal(stream, val.(EventConfig))
 }
 func EventConfig_json_unmarshal(iter *jsoniter.Iterator, out *EventConfig) {

@@ -1,5 +1,7 @@
 package tinyhome
 
+// SwitchConfig is the configuration for a switch.
+// Source: https://www.home-assistant.io/integrations/switch.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type SwitchConfig struct {
 	EntityConfig

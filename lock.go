@@ -1,5 +1,7 @@
 package tinyhome
 
+// LockConfig is the configuration for a lock.
+// Source: https://www.home-assistant.io/integrations/lock.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type LockConfig struct {
 	EntityConfig

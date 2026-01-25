@@ -1,5 +1,7 @@
 package tinyhome
 
+// DeviceTrackerConfig is the configuration for a device tracker.
+// Source: https://www.home-assistant.io/integrations/device_tracker.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type DeviceTrackerConfig struct {
 	EntityConfig

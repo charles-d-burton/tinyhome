@@ -1,5 +1,7 @@
 package tinyhome
 
+// TextConfig is the configuration for a text entity.
+// Source: https://www.home-assistant.io/integrations/text.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type TextConfig struct {
 	EntityConfig

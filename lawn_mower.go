@@ -1,5 +1,7 @@
 package tinyhome
 
+// LawnMowerConfig is the configuration for a lawn mower.
+// Source: https://www.home-assistant.io/integrations/lawn_mower.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type LawnMowerConfig struct {
 	EntityConfig

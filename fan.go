@@ -1,5 +1,7 @@
 package tinyhome
 
+// FanConfig is the configuration for a fan.
+// Source: https://www.home-assistant.io/integrations/fan.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type FanConfig struct {
 	EntityConfig
@@ -17,4 +19,6 @@ type FanConfig struct {
 	PayloadResetPercentage string `json:"pl_rst_pct,omitempty"`
 	SpeedRangeMin          int    `json:"spd_rng_min,omitempty"`
 	SpeedRangeMax          int    `json:"spd_rng_max,omitempty"`
+	Optimistic             bool   `json:"opt,omitempty"`
+	Retain                 bool   `json:"ret,omitempty"`
 }

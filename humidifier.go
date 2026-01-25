@@ -1,5 +1,7 @@
 package tinyhome
 
+// HumidifierConfig is the configuration for a humidifier.
+// Source: https://www.home-assistant.io/integrations/humidifier.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type HumidifierConfig struct {
 	EntityConfig

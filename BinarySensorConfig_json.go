@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type BinarySensorConfig_json struct {
 }
-func (json BinarySensorConfig_json) Type() any {
+func (json BinarySensorConfig_json) Type() interface{} {
   var val BinarySensorConfig
   return val
 }
-func (json BinarySensorConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json BinarySensorConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   BinarySensorConfig_json_unmarshal(iter, out.(*BinarySensorConfig))
 }
-func (json BinarySensorConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json BinarySensorConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   BinarySensorConfig_json_marshal(stream, val.(BinarySensorConfig))
 }
 func BinarySensorConfig_json_unmarshal(iter *jsoniter.Iterator, out *BinarySensorConfig) {
@@ -39,6 +39,9 @@ func BinarySensorConfig_json_unmarshal_field(iter *jsoniter.Iterator, field stri
   case field == `fa`:
     iter.ReadBool(&(*out).ForceUpdate)
     return true
+  case field == `exp_aft`:
+    iter.ReadInt(&(*out).ExpireAfter)
+    return true
   }
   return false
 }
@@ -60,5 +63,8 @@ func BinarySensorConfig_json_marshal_field(stream *jsoniter.Stream, val BinarySe
     stream.WriteMore()
     stream.WriteObjectField(`fa`)
     stream.WriteBool(val.ForceUpdate)
+    stream.WriteMore()
+    stream.WriteObjectField(`exp_aft`)
+    stream.WriteInt(val.ExpireAfter)
     stream.WriteMore()
 }

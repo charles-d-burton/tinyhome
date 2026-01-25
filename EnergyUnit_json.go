@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type EnergyUnit_json struct {
 }
-func (json EnergyUnit_json) Type() any {
+func (json EnergyUnit_json) Type() interface{} {
   var val EnergyUnit
   return val
 }
-func (json EnergyUnit_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json EnergyUnit_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   EnergyUnit_json_unmarshal(iter, out.(*EnergyUnit))
 }
-func (json EnergyUnit_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json EnergyUnit_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   EnergyUnit_json_marshal(stream, val.(EnergyUnit))
 }
 func EnergyUnit_json_unmarshal(iter *jsoniter.Iterator, out *EnergyUnit) {
