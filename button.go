@@ -1,5 +1,7 @@
 package tinyhome
 
+// ButtonConfig is the configuration for a button.
+// Source: https://www.home-assistant.io/integrations/button.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type ButtonConfig struct {
 	EntityConfig

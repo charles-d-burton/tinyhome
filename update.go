@@ -1,5 +1,7 @@
 package tinyhome
 
+// UpdateConfig is the configuration for an update entity.
+// Source: https://www.home-assistant.io/integrations/update.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type UpdateConfig struct {
 	EntityConfig

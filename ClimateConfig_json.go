@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type ClimateConfig_json struct {
 }
-func (json ClimateConfig_json) Type() any {
+func (json ClimateConfig_json) Type() interface{} {
   var val ClimateConfig
   return val
 }
-func (json ClimateConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json ClimateConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   ClimateConfig_json_unmarshal(iter, out.(*ClimateConfig))
 }
-func (json ClimateConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json ClimateConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   ClimateConfig_json_marshal(stream, val.(ClimateConfig))
 }
 func ClimateConfig_json_unmarshal(iter *jsoniter.Iterator, out *ClimateConfig) {
@@ -68,6 +68,9 @@ func ClimateConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, o
     return true
   case field == `ret`:
     iter.ReadBool(&(*out).Retain)
+    return true
+  case field == `opt`:
+    iter.ReadBool(&(*out).Optimistic)
     return true
   case field == `temp_cmd_t`:
     iter.ReadString(&(*out).TemperatureCommandTopic)
@@ -147,6 +150,9 @@ func ClimateConfig_json_marshal_field(stream *jsoniter.Stream, val ClimateConfig
     stream.WriteMore()
     stream.WriteObjectField(`ret`)
     stream.WriteBool(val.Retain)
+    stream.WriteMore()
+    stream.WriteObjectField(`opt`)
+    stream.WriteBool(val.Optimistic)
     stream.WriteMore()
     stream.WriteObjectField(`temp_cmd_t`)
     stream.WriteString(val.TemperatureCommandTopic)

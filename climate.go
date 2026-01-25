@@ -1,5 +1,7 @@
 package tinyhome
 
+// ClimateConfig is the configuration for a climate device.
+// Source: https://www.home-assistant.io/integrations/climate.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type ClimateConfig struct {
 	EntityConfig
@@ -17,6 +19,7 @@ type ClimateConfig struct {
 	PresetModeCommandTopic     string          `json:"pres_mode_cmd_t,omitempty"`
 	PresetModeStateTopic       string          `json:"pres_mode_stat_t,omitempty"`
 	Retain                     bool            `json:"ret,omitempty"`
+	Optimistic                 bool            `json:"opt,omitempty"`
 	TemperatureCommandTopic    string          `json:"temp_cmd_t,omitempty"`
 	TemperatureStateTopic      string          `json:"temp_stat_t,omitempty"`
 	TemperatureUnit            TemperatureUnit `json:"temp_unit,omitempty"`

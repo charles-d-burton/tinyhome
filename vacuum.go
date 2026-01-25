@@ -1,5 +1,7 @@
 package tinyhome
 
+// VacuumConfig is the configuration for a vacuum.
+// Source: https://www.home-assistant.io/integrations/vacuum.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type VacuumConfig struct {
 	EntityConfig

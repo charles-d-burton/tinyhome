@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type LockConfig_json struct {
 }
-func (json LockConfig_json) Type() any {
+func (json LockConfig_json) Type() interface{} {
   var val LockConfig
   return val
 }
-func (json LockConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
+func (json LockConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
   LockConfig_json_unmarshal(iter, out.(*LockConfig))
 }
-func (json LockConfig_json) Marshal(stream *jsoniter.Stream, val any) {
+func (json LockConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
   LockConfig_json_marshal(stream, val.(LockConfig))
 }
 func LockConfig_json_unmarshal(iter *jsoniter.Iterator, out *LockConfig) {

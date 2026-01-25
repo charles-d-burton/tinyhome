@@ -1,5 +1,7 @@
 package tinyhome
 
+// CoverConfig is the configuration for a cover.
+// Source: https://www.home-assistant.io/integrations/cover.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type CoverConfig struct {
 	EntityConfig

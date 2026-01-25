@@ -1,5 +1,7 @@
 package tinyhome
 
+// NumberConfig is the configuration for a number.
+// Source: https://www.home-assistant.io/integrations/number.mqtt/
 //go:generate go run github.com/json-iterator/tinygo/gen
 type NumberConfig struct {
 	EntityConfig
