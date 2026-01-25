@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type ValveConfig_json struct {
 }
-func (json ValveConfig_json) Type() interface{} {
+func (json ValveConfig_json) Type() any {
   var val ValveConfig
   return val
 }
-func (json ValveConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json ValveConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   ValveConfig_json_unmarshal(iter, out.(*ValveConfig))
 }
-func (json ValveConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json ValveConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   ValveConfig_json_marshal(stream, val.(ValveConfig))
 }
 func ValveConfig_json_unmarshal(iter *jsoniter.Iterator, out *ValveConfig) {
@@ -66,7 +66,7 @@ func ValveConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out
   case field == `ret`:
     iter.ReadBool(&(*out).Retain)
     return true
-  case field == `rep_pos`:
+  case field == `reports_position`:
     iter.ReadBool(&(*out).ReportsPosition)
     return true
   }
@@ -118,7 +118,7 @@ func ValveConfig_json_marshal_field(stream *jsoniter.Stream, val ValveConfig) {
     stream.WriteObjectField(`ret`)
     stream.WriteBool(val.Retain)
     stream.WriteMore()
-    stream.WriteObjectField(`rep_pos`)
+    stream.WriteObjectField(`reports_position`)
     stream.WriteBool(val.ReportsPosition)
     stream.WriteMore()
 }

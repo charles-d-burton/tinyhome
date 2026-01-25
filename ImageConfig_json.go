@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type ImageConfig_json struct {
 }
-func (json ImageConfig_json) Type() interface{} {
+func (json ImageConfig_json) Type() any {
   var val ImageConfig
   return val
 }
-func (json ImageConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json ImageConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   ImageConfig_json_unmarshal(iter, out.(*ImageConfig))
 }
-func (json ImageConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json ImageConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   ImageConfig_json_marshal(stream, val.(ImageConfig))
 }
 func ImageConfig_json_unmarshal(iter *jsoniter.Iterator, out *ImageConfig) {
@@ -27,7 +27,7 @@ func ImageConfig_json_unmarshal(iter *jsoniter.Iterator, out *ImageConfig) {
 func ImageConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, out *ImageConfig) bool {
   if EntityConfig_json_unmarshal_field(iter, field, &out.EntityConfig) { return true }
   switch {
-  case field == `content_type`:
+  case field == `cont_type`:
     iter.ReadString(&(*out).ContentType)
     return true
   case field == `image_topic`:
@@ -49,7 +49,7 @@ func ImageConfig_json_marshal(stream *jsoniter.Stream, val ImageConfig) {
 }
 func ImageConfig_json_marshal_field(stream *jsoniter.Stream, val ImageConfig) {
     EntityConfig_json_marshal_field(stream, val.EntityConfig)
-    stream.WriteObjectField(`content_type`)
+    stream.WriteObjectField(`cont_type`)
     stream.WriteString(val.ContentType)
     stream.WriteMore()
     stream.WriteObjectField(`image_topic`)

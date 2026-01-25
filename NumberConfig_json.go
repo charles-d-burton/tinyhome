@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type NumberConfig_json struct {
 }
-func (json NumberConfig_json) Type() interface{} {
+func (json NumberConfig_json) Type() any {
   var val NumberConfig
   return val
 }
-func (json NumberConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json NumberConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   NumberConfig_json_unmarshal(iter, out.(*NumberConfig))
 }
-func (json NumberConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json NumberConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   NumberConfig_json_marshal(stream, val.(NumberConfig))
 }
 func NumberConfig_json_unmarshal(iter *jsoniter.Iterator, out *NumberConfig) {
@@ -42,6 +42,9 @@ func NumberConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, ou
   case field == `mode`:
     iter.ReadString(&(*out).Mode)
     return true
+  case field == `unit_of_meas`:
+    Unit_json_unmarshal(iter, &(*out).UnitOfMeasurement)
+    return true
   }
   return false
 }
@@ -66,5 +69,8 @@ func NumberConfig_json_marshal_field(stream *jsoniter.Stream, val NumberConfig) 
     stream.WriteMore()
     stream.WriteObjectField(`mode`)
     stream.WriteString(val.Mode)
+    stream.WriteMore()
+    stream.WriteObjectField(`unit_of_meas`)
+    Unit_json_marshal(stream, val.UnitOfMeasurement)
     stream.WriteMore()
 }

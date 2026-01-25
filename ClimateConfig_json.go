@@ -48,10 +48,10 @@ func ClimateConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, o
   case field == `curr_temp_tpl`:
     iter.ReadString(&(*out).CurrentTemperatureTemplate)
     return true
-  case field == `max_temp`:
+  case field == `temp_max`:
     iter.ReadFloat64(&(*out).MaxTemp)
     return true
-  case field == `min_temp`:
+  case field == `temp_min`:
     iter.ReadFloat64(&(*out).MinTemp)
     return true
   case field == `mode_cmd_t`:
@@ -127,10 +127,10 @@ func ClimateConfig_json_marshal_field(stream *jsoniter.Stream, val ClimateConfig
     stream.WriteObjectField(`curr_temp_tpl`)
     stream.WriteString(val.CurrentTemperatureTemplate)
     stream.WriteMore()
-    stream.WriteObjectField(`max_temp`)
+    stream.WriteObjectField(`temp_max`)
     stream.WriteFloat64(val.MaxTemp)
     stream.WriteMore()
-    stream.WriteObjectField(`min_temp`)
+    stream.WriteObjectField(`temp_min`)
     stream.WriteFloat64(val.MinTemp)
     stream.WriteMore()
     stream.WriteObjectField(`mode_cmd_t`)

@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type Device_json struct {
 }
-func (json Device_json) Type() interface{} {
+func (json Device_json) Type() any {
   var val Device
   return val
 }
-func (json Device_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json Device_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   Device_json_unmarshal(iter, out.(*Device))
 }
-func (json Device_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json Device_json) Marshal(stream *jsoniter.Stream, val any) {
   Device_json_marshal(stream, val.(Device))
 }
 func Device_json_unmarshal(iter *jsoniter.Iterator, out *Device) {
@@ -26,22 +26,22 @@ func Device_json_unmarshal(iter *jsoniter.Iterator, out *Device) {
 }
 func Device_json_unmarshal_field(iter *jsoniter.Iterator, field string, out *Device) bool {
   switch {
-  case field == `identifiers`:
+  case field == `ids`:
     Device_array1_json_unmarshal(iter, &(*out).Identifiers)
     return true
   case field == `name`:
     iter.ReadString(&(*out).Name)
     return true
-  case field == `model`:
+  case field == `mdl`:
     iter.ReadString(&(*out).Model)
     return true
   case field == `mf`:
     iter.ReadString(&(*out).Manufacturer)
     return true
-  case field == `sw_version`:
+  case field == `sw`:
     iter.ReadString(&(*out).SwVersion)
     return true
-  case field == `hw_version`:
+  case field == `hw`:
     iter.ReadString(&(*out).HWVersion)
     return true
   case field == `via_device`:
@@ -74,22 +74,22 @@ func Device_json_marshal(stream *jsoniter.Stream, val Device) {
     stream.WriteObjectTail()
 }
 func Device_json_marshal_field(stream *jsoniter.Stream, val Device) {
-    stream.WriteObjectField(`identifiers`)
+    stream.WriteObjectField(`ids`)
     Device_array2_json_marshal(stream, val.Identifiers)
     stream.WriteMore()
     stream.WriteObjectField(`name`)
     stream.WriteString(val.Name)
     stream.WriteMore()
-    stream.WriteObjectField(`model`)
+    stream.WriteObjectField(`mdl`)
     stream.WriteString(val.Model)
     stream.WriteMore()
     stream.WriteObjectField(`mf`)
     stream.WriteString(val.Manufacturer)
     stream.WriteMore()
-    stream.WriteObjectField(`sw_version`)
+    stream.WriteObjectField(`sw`)
     stream.WriteString(val.SwVersion)
     stream.WriteMore()
-    stream.WriteObjectField(`hw_version`)
+    stream.WriteObjectField(`hw`)
     stream.WriteString(val.HWVersion)
     stream.WriteMore()
     stream.WriteObjectField(`via_device`)

@@ -4,14 +4,14 @@ import jsoniter "github.com/json-iterator/tinygo"
 
 type EntityConfig_json struct {
 }
-func (json EntityConfig_json) Type() interface{} {
+func (json EntityConfig_json) Type() any {
   var val EntityConfig
   return val
 }
-func (json EntityConfig_json) Unmarshal(iter *jsoniter.Iterator, out interface{}) {
+func (json EntityConfig_json) Unmarshal(iter *jsoniter.Iterator, out any) {
   EntityConfig_json_unmarshal(iter, out.(*EntityConfig))
 }
-func (json EntityConfig_json) Marshal(stream *jsoniter.Stream, val interface{}) {
+func (json EntityConfig_json) Marshal(stream *jsoniter.Stream, val any) {
   EntityConfig_json_marshal(stream, val.(EntityConfig))
 }
 func EntityConfig_json_unmarshal(iter *jsoniter.Iterator, out *EntityConfig) {
@@ -35,10 +35,10 @@ func EntityConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, ou
   case field == `dev_cla`:
     iter.ReadString(&(*out).DeviceClass)
     return true
-  case field == `en_by_default`:
+  case field == `en`:
     iter.ReadBool(&(*out).EnabledByDefault)
     return true
-  case field == `enc`:
+  case field == `e`:
     iter.ReadString(&(*out).Encoding)
     return true
   case field == `ent_cat`:
@@ -59,9 +59,6 @@ func EntityConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, ou
   case field == `uniq_id`:
     iter.ReadString(&(*out).UniqueID)
     return true
-  case field == `unit_of_meas`:
-    Unit_json_unmarshal(iter, &(*out).UnitOfMeasurement)
-    return true
   case field == `val_tpl`:
     iter.ReadString(&(*out).ValueTemplate)
     return true
@@ -70,6 +67,12 @@ func EntityConfig_json_unmarshal_field(iter *jsoniter.Iterator, field string, ou
     return true
   case field == `pl_not_avail`:
     iter.ReadString(&(*out).PayloadNotAvailable)
+    return true
+  case field == `json_attr_t`:
+    iter.ReadString(&(*out).JsonAttributesTopic)
+    return true
+  case field == `json_attr_tpl`:
+    iter.ReadString(&(*out).JsonAttributesTemplate)
     return true
   }
   return false
@@ -89,10 +92,10 @@ func EntityConfig_json_marshal_field(stream *jsoniter.Stream, val EntityConfig) 
     stream.WriteObjectField(`dev_cla`)
     stream.WriteString(val.DeviceClass)
     stream.WriteMore()
-    stream.WriteObjectField(`en_by_default`)
+    stream.WriteObjectField(`en`)
     stream.WriteBool(val.EnabledByDefault)
     stream.WriteMore()
-    stream.WriteObjectField(`enc`)
+    stream.WriteObjectField(`e`)
     stream.WriteString(val.Encoding)
     stream.WriteMore()
     stream.WriteObjectField(`ent_cat`)
@@ -113,9 +116,6 @@ func EntityConfig_json_marshal_field(stream *jsoniter.Stream, val EntityConfig) 
     stream.WriteObjectField(`uniq_id`)
     stream.WriteString(val.UniqueID)
     stream.WriteMore()
-    stream.WriteObjectField(`unit_of_meas`)
-    Unit_json_marshal(stream, val.UnitOfMeasurement)
-    stream.WriteMore()
     stream.WriteObjectField(`val_tpl`)
     stream.WriteString(val.ValueTemplate)
     stream.WriteMore()
@@ -124,5 +124,11 @@ func EntityConfig_json_marshal_field(stream *jsoniter.Stream, val EntityConfig) 
     stream.WriteMore()
     stream.WriteObjectField(`pl_not_avail`)
     stream.WriteString(val.PayloadNotAvailable)
+    stream.WriteMore()
+    stream.WriteObjectField(`json_attr_t`)
+    stream.WriteString(val.JsonAttributesTopic)
+    stream.WriteMore()
+    stream.WriteObjectField(`json_attr_tpl`)
+    stream.WriteString(val.JsonAttributesTemplate)
     stream.WriteMore()
 }

@@ -72,139 +72,155 @@ type SignalStrengthUnit string
 //go:generate go run github.com/json-iterator/tinygo/gen
 type PercentageUnit string
 
+// LengthUnit represents length/distance units.
+//go:generate go run github.com/json-iterator/tinygo/gen
+type LengthUnit string
+
 // Temperature Units
 const (
-	UnitCelsius    TemperatureUnit = "°C"
-	UnitFahrenheit TemperatureUnit = "°F"
-	UnitKelvin     TemperatureUnit = "K"
+	UnitCelsius    = "°C"
+	UnitFahrenheit = "°F"
+	UnitKelvin     = "K"
+)
+
+// Length Units
+const (
+	UnitMeter      = "m"
+	UnitKilometer  = "km"
+	UnitCentimeter = "cm"
+	UnitMillimeter = "mm"
+	UnitInch       = "in"
+	UnitFoot       = "ft"
+	UnitYard       = "yd"
+	UnitMile       = "mi"
 )
 
 // Percentage Units
 const (
-	UnitPercentage PercentageUnit = "%"
+	UnitPercentage = "%"
 )
 
 // Pressure Units
 const (
-	UnitPa    PressureUnit = "Pa"
-	UnitHPa   PressureUnit = "hPa"
-	UnitKPa   PressureUnit = "kPa"
-	UnitBar   PressureUnit = "bar"
-	UnitCbar  PressureUnit = "cbar"
-	UnitMbar  PressureUnit = "mbar"
-	UnitMmHg  PressureUnit = "mmHg"
-	UnitInHg  PressureUnit = "inHg"
-	UnitPsi   PressureUnit = "psi"
+	UnitPa    = "Pa"
+	UnitHPa   = "hPa"
+	UnitKPa   = "kPa"
+	UnitBar   = "bar"
+	UnitCbar  = "cbar"
+	UnitMbar  = "mbar"
+	UnitMmHg  = "mmHg"
+	UnitInHg  = "inHg"
+	UnitPsi   = "psi"
 )
 
 // Speed Units
 const (
-	UnitMetersPerSecond   SpeedUnit = "m/s"
-	UnitKilometersPerHour SpeedUnit = "km/h"
-	UnitMilesPerHour      SpeedUnit = "mph"
-	UnitInchesPerDay      SpeedUnit = "in/d"
-	UnitInchesPerHour     SpeedUnit = "in/h"
-	UnitMillimetersPerDay SpeedUnit = "mm/d"
-	UnitMillimetersPerHour SpeedUnit = "mm/h"
-	UnitKnots             SpeedUnit = "kn"
+	UnitMetersPerSecond    = "m/s"
+	UnitKilometersPerHour  = "km/h"
+	UnitMilesPerHour       = "mph"
+	UnitInchesPerDay       = "in/d"
+	UnitInchesPerHour      = "in/h"
+	UnitMillimetersPerDay  = "mm/d"
+	UnitMillimetersPerHour = "mm/h"
+	UnitKnots              = "kn"
 )
 
 // Volume Units
 const (
-	UnitLiter      VolumeUnit = "L"
-	UnitMilliliter VolumeUnit = "mL"
-	UnitGallon     VolumeUnit = "gal"
-	UnitFluidOunce VolumeUnit = "fl. oz."
-	UnitCubicMeter VolumeUnit = "m³"
-	UnitCubicFeet  VolumeUnit = "ft³"
+	UnitLiter      = "L"
+	UnitMilliliter = "mL"
+	UnitGallon     = "gal"
+	UnitFluidOunce = "fl. oz."
+	UnitCubicMeter = "m³"
+	UnitCubicFeet  = "ft³"
 )
 
 // Mass Units
 const (
-	UnitGram      MassUnit = "g"
-	UnitKilogram  MassUnit = "kg"
-	UnitMilligram MassUnit = "mg"
-	UnitMicrogram MassUnit = "µg"
-	UnitOunce     MassUnit = "oz"
-	UnitPound     MassUnit = "lb"
-	UnitStone     MassUnit = "st"
+	UnitGram      = "g"
+	UnitKilogram  = "kg"
+	UnitMilligram = "mg"
+	UnitMicrogram = "µg"
+	UnitOunce     = "oz"
+	UnitPound     = "lb"
+	UnitStone     = "st"
 )
 
 // Power Units
 const (
-	UnitWatt     PowerUnit = "W"
-	UnitKilowatt PowerUnit = "kW"
+	UnitWatt     = "W"
+	UnitKilowatt = "kW"
 )
 
 // Energy Units
 const (
-	UnitWattHour     EnergyUnit = "Wh"
-	UnitKilowattHour EnergyUnit = "kWh"
-	UnitMegaJoule    EnergyUnit = "MJ"
-	UnitGigaJoule    EnergyUnit = "GJ"
+	UnitWattHour     = "Wh"
+	UnitKilowattHour = "kWh"
+	UnitMegaJoule    = "MJ"
+	UnitGigaJoule    = "GJ"
 )
 
 // Electric Units
 const (
-	UnitAmpere       ElectricCurrentUnit   = "A"
-	UnitMilliampere  ElectricCurrentUnit   = "mA"
-	UnitVolt         ElectricPotentialUnit = "V"
-	UnitMillivolt    ElectricPotentialUnit = "mV"
+	UnitAmpere       = "A"
+	UnitMilliampere  = "mA"
+	UnitVolt         = "V"
+	UnitMillivolt    = "mV"
 )
 
 // Frequency Units
 const (
-	UnitHertz     FrequencyUnit = "Hz"
-	UnitKilohertz FrequencyUnit = "kHz"
-	UnitMegahertz FrequencyUnit = "MHz"
-	UnitGigahertz FrequencyUnit = "GHz"
+	UnitHertz     = "Hz"
+	UnitKilohertz = "kHz"
+	UnitMegahertz = "MHz"
+	UnitGigahertz = "GHz"
 )
 
 // Light Units
 const (
-	UnitLux IlluminanceUnit = "lx"
+	UnitLux = "lx"
 )
 
 // Time Units
 const (
-	UnitSeconds TimeUnit = "s"
-	UnitMinutes TimeUnit = "min"
-	UnitHours   TimeUnit = "h"
-	UnitDays    TimeUnit = "d"
+	UnitSeconds = "s"
+	UnitMinutes = "min"
+	UnitHours   = "h"
+	UnitDays    = "d"
 )
 
 // Data Units
 const (
-	UnitBit      DataSizeUnit = "bit"
-	UnitByte     DataSizeUnit = "B"
-	UnitKilobyte DataSizeUnit = "kB"
-	UnitMegabyte DataSizeUnit = "MB"
-	UnitGigabyte DataSizeUnit = "GB"
-	UnitTerabyte DataSizeUnit = "TB"
-	UnitPetabyte DataSizeUnit = "PB"
-	UnitExabyte  DataSizeUnit = "EB"
-	UnitZettabyte DataSizeUnit = "ZB"
-	UnitYottabyte DataSizeUnit = "YB"
-	UnitKibibyte DataSizeUnit = "KiB"
-	UnitMebibyte DataSizeUnit = "MiB"
-	UnitGibibyte DataSizeUnit = "GiB"
-	UnitTebibyte DataSizeUnit = "TiB"
-	UnitPebibyte DataSizeUnit = "PiB"
-	UnitExbibyte DataSizeUnit = "EiB"
-	UnitZebibyte DataSizeUnit = "ZiB"
-	UnitYobibyte DataSizeUnit = "YiB"
+	UnitBit      = "bit"
+	UnitByte     = "B"
+	UnitKilobyte = "kB"
+	UnitMegabyte = "MB"
+	UnitGigabyte = "GB"
+	UnitTerabyte = "TB"
+	UnitPetabyte = "PB"
+	UnitExabyte  = "EB"
+	UnitZettabyte = "ZB"
+	UnitYottabyte = "YB"
+	UnitKibibyte = "KiB"
+	UnitMebibyte = "MiB"
+	UnitGibibyte = "GiB"
+	UnitTebibyte = "TiB"
+	UnitPebibyte = "PiB"
+	UnitExbibyte = "EiB"
+	UnitZebibyte = "ZiB"
+	UnitYobibyte = "YiB"
 )
 
 // Concentration Units
 const (
-	UnitMicrogramsPerCubicMeter ConcentrationUnit = "µg/m³"
-	UnitMilligramsPerCubicMeter ConcentrationUnit = "mg/m³"
-	UnitPartsPerMillion         ConcentrationUnit = "ppm"
-	UnitPartsPerBillion         ConcentrationUnit = "ppb"
+	UnitMicrogramsPerCubicMeter = "µg/m³"
+	UnitMilligramsPerCubicMeter = "mg/m³"
+	UnitPartsPerMillion         = "ppm"
+	UnitPartsPerBillion         = "ppb"
 )
 
 // Signal Strength
 const (
-	UnitDecibel           SignalStrengthUnit = "dB"
-	UnitDecibelMilliwatts SignalStrengthUnit = "dBm"
+	UnitDecibel           = "dB"
+	UnitDecibelMilliwatts = "dBm"
 )
